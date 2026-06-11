@@ -1,0 +1,133 @@
+/* ============================================================
+   Journey Management — app chrome (navy header, icon rail, drawer)
+   matches QuestionPro Journey Management product
+   ============================================================ */
+
+:root { --navy: #0a1733; --navy-2: #122252; --rail-bg: #EAF1FB; }
+
+/* layout frames */
+.jm-app { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+.jm-main { flex: 1; display: flex; min-height: 0; }
+.jm-scroll { flex: 1; overflow-y: auto; background: #fff; min-width: 0; }
+
+/* ---- navy top app bar ---- */
+.appbar { height: 64px; background: var(--navy); display: flex; align-items: stretch; flex: none; color: #fff; position: relative; z-index: 60; }
+.appbar__product { background: var(--qp-blue); display: flex; align-items: center; gap: 11px; padding: 0 20px; cursor: pointer; min-width: 240px; flex: none; transition: background var(--dur-fast); }
+.appbar__product:hover { background: var(--qp-blue-600); }
+.appbar__product img { width: 26px; height: 26px; }
+.appbar__product .pname { font-size: 18px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.appbar__product .caret { margin-left: auto; opacity: .9; }
+.appbar__crumbs { display: flex; align-items: center; gap: 12px; padding: 0 24px; font-size: 16px; min-width: 0; overflow: hidden; }
+.appbar__crumbs a, .appbar__crumbs .cur { white-space: nowrap; }
+.appbar__crumbs .cur { overflow: hidden; text-overflow: ellipsis; }
+.appbar__crumbs a { color: rgba(255,255,255,.92); cursor: pointer; font-weight: 400; }
+.appbar__crumbs a:hover { color: #fff; text-decoration: none; }
+.appbar__crumbs .sep { color: rgba(255,255,255,.4); display: inline-flex; flex: none; }
+.appbar__crumbs .cur { color: #fff; font-weight: 500; }
+.appbar__spacer { flex: 1; }
+.appbar__titlesep { color: rgba(255,255,255,.4); display: inline-flex; flex: none; }
+.appbar__title { flex: none; display: flex; align-items: center; padding-right: 8px; }
+.appbar__right { display: flex; align-items: center; gap: 14px; padding: 0 22px; flex: none; }
+.appbar__icon { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.5); color: #fff; background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background var(--dur-fast); }
+.appbar__icon:hover { background: rgba(255,255,255,.12); }
+.appbar__avatar { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--navy); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+/* editor-mode extra controls live in appbar__right */
+.appbar .statepill { background: rgba(255,255,255,.1); color: rgba(255,255,255,.85); }
+.appbar .statepill .d { background: #4ade80; }
+.appbar__btn { font: 500 13.5px var(--font-sans); padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.appbar__btn.solid { background: #fff; color: var(--navy); }
+.appbar__btn.solid:hover { background: var(--qp-gray-100); }
+.appbar__btn.ghost { background: rgba(255,255,255,.1); color: #fff; }
+.appbar__btn.ghost:hover { background: rgba(255,255,255,.18); }
+.appbar .presence .avatar { border-color: var(--navy); }
+.appbar .presence .more { background: rgba(255,255,255,.16); color: #fff; border-color: var(--navy); }
+.appbar__divider { width: 1px; height: 30px; background: rgba(255,255,255,.18); }
+.appbar__sq { width: 36px; height: 36px; border-radius: 9px; border: 0; background: transparent; color: rgba(255,255,255,.85); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background var(--dur-fast), color var(--dur-fast); }
+.appbar__sq:hover { background: rgba(255,255,255,.14); color: #fff; }
+.appbar__name { background: transparent; border: 1px solid transparent; color: #fff; font: 600 16px var(--font-sans); border-radius: 8px; padding: 4px 9px; outline: none; max-width: 280px; }
+.appbar__name:hover { background: rgba(255,255,255,.1); }
+.appbar__name:focus { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.4); }
+
+/* ---- left icon rail ---- */
+.rail { width: 64px; background: var(--rail-bg); border-right: 1px solid var(--qp-blue-100); display: flex; flex-direction: column; align-items: center; padding: 10px 0; flex: none; gap: 3px; }
+.rail__btn { width: 44px; height: 44px; border-radius: 12px; border: 0; background: transparent; color: var(--qp-blue-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; position: relative; transition: background var(--dur-fast), color var(--dur-fast); }
+.rail__btn:hover { background: rgba(27,135,230,.12); }
+.rail__btn.on { background: #fff; color: var(--qp-blue); box-shadow: var(--shadow-sm); }
+.rail__btn .tip { position: absolute; left: 52px; top: 50%; transform: translateY(-50%); background: var(--navy); color: #fff; font-size: 12px; font-weight: 500; padding: 6px 10px; border-radius: 7px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast); z-index: 70; }
+.rail__btn:hover .tip { opacity: 1; }
+.rail__sep { width: 30px; height: 1px; background: var(--qp-blue-100); margin: 7px 0; }
+.rail__spacer { flex: 1; }
+
+/* ---- nav drawer ---- */
+.drawer-scrim { position: fixed; inset: 0; background: rgba(10,23,51,.4); z-index: 90; animation: fade .18s var(--ease-out); }
+.drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; background: #E9F0FA; z-index: 95; display: flex; flex-direction: column; box-shadow: var(--shadow-xl); animation: drawerin .26s var(--ease-out); border-top-right-radius: 16px; border-bottom-right-radius: 16px; }
+@keyframes drawerin { from { transform: translateX(-100%); } }
+.drawer__head { background: var(--qp-blue); color: #fff; display: flex; align-items: center; gap: 11px; padding: 0 18px; height: 64px; }
+.drawer__head img { width: 24px; height: 24px; }
+.drawer__head .pname { font-size: 17px; font-weight: 600; }
+.drawer__head .caret { margin-left: auto; }
+.drawer__close { padding: 14px 18px 4px; }
+.drawer__close button { background: transparent; border: 0; color: var(--qp-blue-dark); cursor: pointer; padding: 6px; border-radius: 8px; }
+.drawer__close button:hover { background: rgba(27,135,230,.12); }
+.drawer__nav { flex: 1; overflow-y: auto; padding: 6px 14px 14px; }
+.drawer__lbl { font-size: 13px; font-weight: 600; color: var(--qp-blue-dark); opacity: .65; padding: 16px 10px 8px; }
+.drawer__item { display: flex; align-items: center; gap: 13px; padding: 11px 13px; border-radius: 10px; color: var(--qp-blue-dark); font-size: 15px; cursor: pointer; transition: background var(--dur-fast); margin-bottom: 2px; }
+.drawer__item:hover { background: rgba(27,135,230,.1); }
+.drawer__item.on { background: #fff; color: var(--qp-blue); font-weight: 600; box-shadow: var(--shadow-xs); }
+.drawer__foot { padding: 10px 14px 18px; border-top: 1px solid rgba(27,51,128,.1); }
+
+/* ============================================================
+   MY WORKSPACES (landing)
+   ============================================================ */
+.wsx { max-width: 1280px; margin: 0 auto; padding: 36px 48px 80px; }
+.wsx h1 { font-size: 34px; font-weight: 500; color: var(--qp-gray-600); margin: 0; letter-spacing: -.01em; white-space: nowrap; }
+.wsx__head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 28px; }
+.ws-row { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--border-1); border-left: 4px solid var(--qp-blue-100); border-radius: 10px; padding: 26px 32px; margin-bottom: 16px; cursor: pointer; transition: box-shadow var(--dur-base), border-color var(--dur-base), transform var(--dur-base); }
+.ws-row:hover { box-shadow: var(--shadow-md); border-left-color: var(--qp-blue); transform: translateY(-1px); }
+.ws-row__name { font-size: 28px; font-weight: 500; color: var(--qp-blue); letter-spacing: -.01em; }
+.ws-row__date { font-size: 14px; color: var(--fg-3); margin-top: 8px; white-space: nowrap; }
+.ws-row__stats { display: flex; gap: 56px; }
+.ws-stat { text-align: center; min-width: 92px; }
+.ws-stat .n { font-size: 30px; font-weight: 700; color: var(--qp-gray-800); line-height: 1; font-variant-numeric: tabular-nums; }
+.ws-stat .l { font-size: 14px; color: var(--fg-3); margin-top: 12px; display: inline-flex; align-items: center; gap: 7px; }
+
+/* ============================================================
+   WORKSPACE → BOARDS (with nested journeys)
+   ============================================================ */
+.wbx { padding: 24px 32px 40px; }
+.wbx__title { font-size: 30px; font-weight: 500; color: var(--qp-gray-600); margin: 0 0 18px; letter-spacing: -.01em; }
+.board-row { border: 1px solid var(--border-1); border-left: 4px solid var(--qp-gray-200); border-radius: 12px; padding: 22px 24px; margin-bottom: 20px; display: grid; grid-template-columns: 300px 1fr; gap: 28px; background: #fff; }
+.board-row__info { display: flex; flex-direction: column; gap: 16px; }
+.board-row__name { display: flex; align-items: center; gap: 8px; }
+.board-row__name h3 { font-size: 22px; font-weight: 600; color: var(--qp-blue); margin: 0; letter-spacing: -.01em; cursor: pointer; white-space: nowrap; }
+.board-row__name h3:hover { text-decoration: underline; }
+.board-row__name .kebab { color: var(--qp-blue); cursor: pointer; padding: 2px; border-radius: 6px; }
+.board-row__name .kebab:hover { background: var(--qp-blue-50); }
+.board-stats { display: flex; flex-wrap: wrap; gap: 16px 18px; }
+.board-stat { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--fg-2); font-weight: 500; white-space: nowrap; }
+.board-stat svg { color: var(--qp-blue-dark); opacity: .7; }
+.board-stat .z { color: var(--fg-4); }
+.btn-outline { align-self: flex-start; background: #fff; color: var(--qp-blue); border: 1px solid var(--qp-blue); border-radius: 8px; padding: 9px 16px; font: 500 14px var(--font-sans); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transition: background var(--dur-fast); }
+.btn-outline:hover { background: var(--qp-blue-50); }
+.board-row__maps { display: flex; align-items: stretch; gap: 16px; overflow-x: auto; padding-bottom: 4px; }
+.jcard { flex: none; width: 208px; border: 1px solid var(--border-1); border-radius: 12px; overflow: hidden; cursor: pointer; transition: box-shadow var(--dur-base), border-color var(--dur-base), transform var(--dur-base); display: flex; flex-direction: column; background: #fff; }
+.jcard:hover { box-shadow: var(--shadow-md); border-color: var(--qp-blue-200); transform: translateY(-2px); }
+.jcard__thumb { height: 92px; border-bottom: 1px solid var(--border-1); background: var(--qp-gray-50); overflow: hidden; position: relative; }
+.jcard:hover .jcard__open { opacity: 1; }
+.jcard__open { position: absolute; inset: 0; background: rgba(27,51,128,.32); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity var(--dur-base); }
+.jcard__b { padding: 11px 13px 12px; }
+.jcard__b h4 { font-size: 14px; font-weight: 600; color: var(--qp-blue); margin: 0 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jcard__b .u { font-size: 12px; color: var(--fg-3); white-space: nowrap; }
+.jcard__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.board-row__more { flex: none; align-self: center; color: var(--qp-blue); font-size: 16px; font-weight: 600; cursor: pointer; padding: 0 18px; white-space: nowrap; }
+.board-row__more:hover { text-decoration: underline; }
+
+/* workspace footer */
+.jm-footer { padding: 14px 32px; font-size: 13px; color: var(--fg-4); border-top: 1px solid var(--border-1); display: flex; gap: 10px; background: #fff; }
+.jm-footer a { color: var(--fg-3); }
+
+/* empty board state */
+.board-empty { text-align: center; padding: 70px 20px; }
+.board-empty .art { width: 80px; height: 80px; border-radius: 20px; background: var(--qp-blue-50); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; color: var(--qp-blue); }
+.board-empty h3 { font-size: 19px; font-weight: 600; margin: 0 0 8px; }
+.board-empty p { font-size: 14px; color: var(--fg-3); margin: 0 0 20px; }
